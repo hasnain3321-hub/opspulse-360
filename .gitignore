@@ -9,3 +9,8 @@
 *.tfvars
 logs/
 backups/
+
+# Additional Terraform exclusions
+*.tfvars.json
+crash.log
+crash.*.log
