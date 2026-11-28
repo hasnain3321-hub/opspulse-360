@@ -1,0 +1,27 @@
+groups:
+  - name: opspulse-alerts
+    rules:
+      - alert: ApplicationDown
+        expr: probe_success{job="opspulse-website"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "OpsPulse website is down"
+          description: "Application health check has failed."
+
+      - alert: HighCPUUsage
+        expr: 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m]))) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected"
+
+      - alert: HighRAMUsage
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High RAM usage detected"

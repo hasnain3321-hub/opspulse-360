@@ -1,0 +1,11 @@
+.git
+.github
+terraform
+monitoring
+docs
+logs
+backups
+.env
+.env.*
+*.pem
+*.key
